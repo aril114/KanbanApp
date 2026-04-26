@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="KanbanApp.Application/KanbanApp.Application.csproj" />
+  <Project Path="KanbanApp.WebAPI/KanbanApp.WebAPI.csproj" />
+</Solution>
