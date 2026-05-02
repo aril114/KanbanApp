@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="KanbanApp.Application/KanbanApp.Application.csproj" />
+  <Project Path="KanbanApp.Domain/KanbanApp.Domain.csproj" Id="8e38d3a4-e888-4214-818e-17e99c31e20f" />
   <Project Path="KanbanApp.WebAPI/KanbanApp.WebAPI.csproj" />
 </Solution>

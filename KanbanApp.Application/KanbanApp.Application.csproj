@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\KanbanApp.Domain\KanbanApp.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
