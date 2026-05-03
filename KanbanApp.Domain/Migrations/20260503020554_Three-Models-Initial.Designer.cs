@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace KanbanApp.Domain.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260502014144_Initial-Three-Models")]
-    partial class InitialThreeModels
+    [Migration("20260503020554_Three-Models-Initial")]
+    partial class ThreeModelsInitial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
