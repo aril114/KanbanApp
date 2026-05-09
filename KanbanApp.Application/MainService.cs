@@ -27,13 +27,14 @@ public class MainService(AppDbContext dbContext)
         dbContext.Boards.Remove(board);
     }
 
-    public void CreateTask(string taskTitle, int boardId, DateTimeOffset? deadline = null)
+    public void CreateTask(string taskTitle, int boardId, string userId, DateTimeOffset? deadline = null)
     {
         var newTask = new KanbanTask
         {
             BoardId = boardId,
             Title = taskTitle,
-            DeadlineAt = deadline
+            DeadlineAt = deadline,
+            UserId = userId
         };
 
         dbContext.Tasks.Add(newTask);

@@ -15,6 +15,8 @@ public class KanbanTask
     public required string Title { get; set; }
     public DateTimeOffset? DeadlineAt { get; set; }
     public required int BoardId { get; set; }
+    public required string UserId { get; set; }
 
     public Board? Board { get; set; }
+    public User? User { get; set; }
 }
