@@ -46,7 +46,7 @@ public static class BoardsAPI
 
         var userBoards = await context.Boards.Where(b => b.UserId == userId)
             .Include(b => b.Tasks)
-            .Select(b => new BoardFull(b))
+            .Select(b => BoardFull.FromDomain(b))
             .ToListAsync(cancellationToken);
 
         return TypedResults.Ok(userBoards);
@@ -71,7 +71,7 @@ public static class BoardsAPI
 
         await context.SaveChangesAsync(cancellationToken);
 
-        return TypedResults.Ok(new BoardFull(newBoard));
+        return TypedResults.Ok(BoardFull.FromDomain(newBoard));
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
@@ -92,7 +92,7 @@ public static class BoardsAPI
 
         await context.SaveChangesAsync(cancellationToken);
 
-        return TypedResults.Ok(new BoardFull(board));
+        return TypedResults.Ok(BoardFull.FromDomain(board));
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
@@ -120,8 +120,9 @@ public static class BoardsAPI
 
     public record BoardFull(int Id, string Title, List<KanbanTaskFull> Tasks)
     {
-        public BoardFull(Board domainModel)
-            : this(domainModel.Id, domainModel.Title, domainModel.Tasks?.Select(t => new KanbanTaskFull(t.Id, t.BoardId, t.Title, t.DeadlineAt)).ToList() ?? [])
-        { }
+        public static BoardFull FromDomain(Board domainModel)
+        {
+            return new BoardFull(domainModel.Id, domainModel.Title, domainModel.Tasks?.Select(t => new KanbanTaskFull(t.Id, t.BoardId, t.Title, t.DeadlineAt)).ToList() ?? []);
+        }
     }
 }

@@ -1,0 +1,31 @@
+<app-centered-card [header]="'Authorization'">
+
+      <form class="login-form" [formGroup]="loginFormGroup" (ngSubmit)="submit()" novalidate>
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input type="email" matInput formControlName="emailFormControl" placeholder="Ex. pat@example.com">
+          @if (loginFormGroup.controls.emailFormControl.hasError('email') &&
+          !loginFormGroup.controls.emailFormControl.hasError('required')) {
+          <mat-error>Please enter a valid email address</mat-error>
+          }
+          @if (loginFormGroup.controls.emailFormControl.hasError('required')) {
+          <mat-error>Email is <strong>required</strong></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Password</mat-label>
+          <input type="password" matInput formControlName="passwordFormControl">
+        </mat-form-field>
+
+        <button matButton [type]="submit" [disabled]="!loginFormGroup.valid">Login</button>
+      </form>
+      
+      <div class="bottom-link-container">
+        <a matButton routerLink="/register">
+          Don't have an account? Register
+        </a>
+      </div>
+
+
+</app-centered-card>

@@ -13,6 +13,8 @@ builder.Services.AddDbContext<AppDbContext>(
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddCors();
+
 builder.Services.AddIdentityApiEndpoints<User>()
     .AddEntityFrameworkStores<AppDbContext>();
 
@@ -29,5 +31,16 @@ app.MapIdentityApi<User>();
 
 app.MapBoardsAPI();
 app.MapTasksAPI();
+
+app.UseCors(config =>
+{
+    config.AllowCredentials();
+    config.AllowAnyHeader();
+    config.AllowAnyMethod();
+    config.WithOrigins("http://localhost:4200");
+});
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.Run();

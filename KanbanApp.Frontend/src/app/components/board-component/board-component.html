@@ -1,0 +1,12 @@
+<mat-card appearance="raised" style="width: 30em;">
+    <mat-card-header>
+        <mat-card-title>
+        {{ board().title }}
+        </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        @for (task of board().tasks; track $index) {
+            <app-task-component [task]="task"></app-task-component>
+        }
+    </mat-card-content>
+</mat-card>

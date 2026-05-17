@@ -1,0 +1,4 @@
+<markdown [data]="task().title"></markdown>
+@if (task().deadLineAt) {
+    <p>Deadline: {{ task().deadLineAt | date:'medium' }}</p>
+}

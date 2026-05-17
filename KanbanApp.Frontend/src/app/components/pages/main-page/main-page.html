@@ -1,0 +1,15 @@
+@if (isLoading()) {
+    <mat-progress-bar mode="buffer"></mat-progress-bar>
+}
+<mat-toolbar>
+    Tasks
+    <div class="example-spacer"></div>
+    <button matIconButton matTooltip="Logout" (click)="authService.logout()">
+        <mat-icon>logout</mat-icon>
+    </button>
+</mat-toolbar>
+<div style="display: flex; gap: 1em; margin: 1em;">
+@for (board of userBoards; track $index) {
+    <app-board [board]="board"></app-board>
+}
+</div>

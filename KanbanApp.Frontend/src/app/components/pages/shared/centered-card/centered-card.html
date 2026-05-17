@@ -1,0 +1,13 @@
+<div class="centered-card-container">
+  <mat-card class="centered-card-card" appearance="outlined">
+    @if (header()) {
+        <mat-card-header class="header">
+          <mat-card-title>{{ header() }}</mat-card-title>
+        </mat-card-header>
+    }
+
+    <mat-card-content>
+        <ng-content />
+    </mat-card-content>
+  </mat-card>
+</div>
