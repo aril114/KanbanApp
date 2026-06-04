@@ -1,0 +1,7 @@
+@use '@angular/material' as mat;
+
+.title-form-field {
+    @include mat.form-field-overrides((
+        filled-container-shape: var(--mat-sys-corner-medium)
+    ));
+}

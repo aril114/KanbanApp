@@ -31,7 +31,7 @@ public static class TasksAPI
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok> CreateTask(
+    public static async Task<Ok<KanbanTaskFull>> CreateTask(
         KanbanTaskCreateRequest request,
         AppDbContext context,
         ClaimsPrincipal claims,
@@ -54,11 +54,11 @@ public static class TasksAPI
 
         await context.SaveChangesAsync(cancellationToken);
 
-        return TypedResults.Ok();
+        return TypedResults.Ok(KanbanTaskFull.FromDomain(newTask));
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok> UpdateTask(
+    public static async Task<Ok<KanbanTaskFull>> UpdateTask(
         int id,
         KanbanTaskFull request,
         AppDbContext context,
@@ -78,7 +78,7 @@ public static class TasksAPI
 
         await context.SaveChangesAsync(cancellationToken);
 
-        return TypedResults.Ok();
+        return TypedResults.Ok(KanbanTaskFull.FromDomain(task));
     }
 
 
@@ -103,5 +103,9 @@ public static class TasksAPI
 
     public record KanbanTaskCreateRequest(int BoardId, string Title, DateTimeOffset? DeadLineAt);
 
-    public record KanbanTaskFull(int Id, int BoardId, string Title, DateTimeOffset? DeadLineAt);
+    public record KanbanTaskFull(int Id, int BoardId, string Title, DateTimeOffset? DeadLineAt)
+    {
+        public static KanbanTaskFull FromDomain(KanbanTask domainTask)
+            => new(domainTask.Id, domainTask.BoardId, domainTask.Title, domainTask.DeadlineAt);
+    }
 }

@@ -1,12 +1,52 @@
-<mat-card appearance="raised" style="width: 30em;">
-    <mat-card-header>
+<mat-card style="width: 30em;" appearance="outlined">
+    @if (board().IsEditable) {
+    <div style="display: flex; align-items: center; gap: 1em;">
+        <mat-form-field class="title-form-field">
+            <mat-label>Title</mat-label>
+            <input matInput [formControl]="titleFormControl">
+        </mat-form-field>
+        <div>
+            <button matIconButton matTooltip="Save board" (click)="onSaveBoardClick()">
+                <mat-icon>save</mat-icon>
+            </button>
+            <button matIconButton matTooltip="Cancel" (click)="onEditBoardCancel()">
+                <mat-icon>cancel</mat-icon>
+            </button>
+        </div>
+    </div>
+    }
+    @else {
+    <mat-card-header style="display: flex; align-items: center; gap: 1em;">
         <mat-card-title>
-        {{ board().title }}
+            {{ board().title }}
         </mat-card-title>
+        <div style="display: flex;">
+            <button matIconButton matTooltip="Edit board's title" (click)="onEditBoardClick()">
+                <mat-icon>edit</mat-icon>
+            </button>
+            <button matIconButton matTooltip="Delete board" (click)="onBoardDelete.emit()">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </div>
     </mat-card-header>
+    }
     <mat-card-content>
-        @for (task of board().tasks; track $index) {
-            <app-task-component [task]="task"></app-task-component>
+        <mat-list>
+        @for (task of tasks; track $index) {
+        <div style="display: flex; gap: 1em">
+            <app-task-component [task]="task" (onTaskDelete)="deleteTask(task)"></app-task-component>
+        </div>
+        @if (!$last) {
+            <mat-divider></mat-divider>
         }
+        }
+        </mat-list>
     </mat-card-content>
+    @if (isBoardPublished()) {
+        <mat-card-actions>
+            <button matIconButton matTooltip="Add new task" (click)="addNewTask()">
+                <mat-icon>add</mat-icon>
+            </button>
+        </mat-card-actions>
+    }
 </mat-card>

@@ -1,0 +1,17 @@
+.content-textarea {
+    width: 100%;
+}
+
+.task-with-actions {
+    display: flex;
+    gap: 1em;
+
+    .task-content {
+        width: 340px;
+    }
+
+    .task-actions {
+        display: flex;
+        flex-direction: column;
+    }
+}

@@ -14,7 +14,7 @@ export interface UpdateTask$Params {
       body: KanbanTaskFull
 }
 
-export function updateTask(http: HttpClient, rootUrl: string, params: UpdateTask$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
+export function updateTask(http: HttpClient, rootUrl: string, params: UpdateTask$Params, context?: HttpContext): Observable<StrictHttpResponse<KanbanTaskFull>> {
   const rb = new RequestBuilder(rootUrl, updateTask.PATH, 'put');
   if (params) {
     rb.path('id', params.id, {});
@@ -22,11 +22,11 @@ export function updateTask(http: HttpClient, rootUrl: string, params: UpdateTask
   }
 
   return http.request(
-    rb.build({ responseType: 'text', accept: '*/*', context })
+    rb.build({ responseType: 'json', accept: 'application/json', context })
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
+      return r as StrictHttpResponse<KanbanTaskFull>;
     })
   );
 }

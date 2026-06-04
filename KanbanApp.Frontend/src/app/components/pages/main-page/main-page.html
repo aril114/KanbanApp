@@ -1,5 +1,5 @@
 @if (isLoading()) {
-    <mat-progress-bar mode="buffer"></mat-progress-bar>
+<mat-progress-bar mode="buffer"></mat-progress-bar>
 }
 <mat-toolbar>
     Tasks
@@ -8,8 +8,11 @@
         <mat-icon>logout</mat-icon>
     </button>
 </mat-toolbar>
-<div style="display: flex; gap: 1em; margin: 1em;">
-@for (board of userBoards; track $index) {
-    <app-board [board]="board"></app-board>
-}
+<div class="boards-container">
+    @for (board of userBoards(); track board) {
+    <app-board [board]="board" (onBoardDelete)="deleteBoard(board)"></app-board>
+    }
+    <button matIconButton matTooltip="Add board" (click)="addBoard()">
+        <mat-icon>add</mat-icon>
+    </button>
 </div>

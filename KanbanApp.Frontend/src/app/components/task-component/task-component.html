@@ -1,4 +1,56 @@
-<markdown [data]="task().title"></markdown>
-@if (task().deadLineAt) {
-    <p>Deadline: {{ task().deadLineAt | date:'medium' }}</p>
-}
+<div class="task-with-actions">
+    <div class="task-content">
+        @if (task().IsEditable) {
+        <form [formGroup]="editableTaskFormGroup">
+            <mat-form-field class="content-textarea">
+                <mat-label>New task content...</mat-label>
+                <textarea matInput style="min-height: 1.5em;" formControlName="title"></textarea>
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Deadline</mat-label>
+                <input matInput type="datetime-local" formControlName="deadLineAt">
+            </mat-form-field>
+            <br />
+        </form>
+        }
+
+        @else {
+        <markdown [data]="task().title"></markdown>
+        @if (task().deadLineAt) {
+        <p>Deadline: {{ task().deadLineAt | date:'medium' }}</p>
+        }
+        }
+    </div>
+
+    <div class="task-actions">
+        @if (task().IsEditable) {
+        <button type="submit" matIconButton matTooltip="Save task" (click)="onSaveTaskClick()">
+            <mat-icon>save</mat-icon>
+        </button>
+        <button matIconButton matTooltip="Cancel" (click)="onTaskEditCancel()">
+            <mat-icon>cancel</mat-icon>
+        </button>
+        }
+
+        @else {
+        <button (click)="onMoveMenuClick()" matTooltip="Move to another board" matIconButton [matMenuTriggerFor]="menu"
+            aria-label="Example icon-button with a menu">
+            <mat-icon>moving</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+            @for (entry of boardIdToTitle.entries(); track entry[0]) {
+            <button mat-menu-item [disabled]="entry[0] == task().boardId" (click)="onTaskMoveClick(entry[0])">
+                <span>{{entry[1]}}</span>
+            </button>
+            }
+        </mat-menu>
+        <button matIconButton matTooltip="Edit task" (click)="onTaskEdit()">
+            <mat-icon>edit</mat-icon>
+        </button>
+
+        <button matIconButton matTooltip="Delete task" (click)="deleteTask()">
+            <mat-icon>delete</mat-icon>
+        </button>
+        }
+    </div>
+</div>

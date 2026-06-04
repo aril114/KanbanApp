@@ -1,3 +1,10 @@
 .example-spacer {
     flex: 1 1 auto;
 }
+
+.boards-container {
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 1em;
+    margin: 1em;
+}
