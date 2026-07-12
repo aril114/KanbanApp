@@ -1,7 +1,7 @@
 import {MatMenuModule} from '@angular/material/menu';
 import { Component, inject, model, OnInit, output } from '@angular/core';
 import { MarkdownComponent } from "ngx-markdown";
-import { DatePipe, JsonPipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Task } from '../../models/task.model';
 import { MatFormField, MatLabel } from "@angular/material/form-field";
 import { MatInput } from "@angular/material/input";
@@ -24,7 +24,7 @@ import { ModelsService } from '../../services/models-service';
 
 @Component({
   selector: 'app-task-component',
-  imports: [MarkdownComponent, DatePipe, MatFormField, MatLabel, MatInput, ReactiveFormsModule, MatIconButton, MatTooltip, MatIcon, MatMenuModule, JsonPipe],
+  imports: [MarkdownComponent, DatePipe, MatFormField, MatLabel, MatInput, ReactiveFormsModule, MatIconButton, MatTooltip, MatIcon, MatMenuModule ],
   templateUrl: './task-component.html',
   styleUrl: './task-component.scss',
   providers: [DatePipe]
@@ -32,24 +32,24 @@ import { ModelsService } from '../../services/models-service';
 export class TaskComponent implements OnInit {
   task = model.required<Task>();
   onTaskDelete = output();
-  
+
   private _snackbar = inject(MatSnackBar);
   private _api = inject(Api);
   private _modelsService = inject(ModelsService);
 
   boardIdToTitle: Map<number, string> = new Map();
-  
+
   editableTaskFormGroup: FormGroup = new FormGroup({
     'title': new FormControl('', [Validators.required, TaskComponent.forbiddenPatternValidator(/^\s+$/)]),
     'deadLineAt': new FormControl('')
   });
-  
+
   constructor(private _datePipe: DatePipe) { }
-  
+
   ngOnInit(): void {
     this.initFormGroupValues();
   }
-  
+
   private initFormGroupValues() {
     const deadlineAt = this._dateTimeOffsetToDateTimeLocal(this.task().deadLineAt);
     this.editableTaskFormGroup.setValue({ title: this.task().title, deadLineAt: deadlineAt });
@@ -64,7 +64,7 @@ export class TaskComponent implements OnInit {
   private _dateTimeLocalToDateTimeOffset(dateTimeLocal: string): string {
     return new Date(dateTimeLocal).toISOString()
   }
-  
+
   public static forbiddenPatternValidator(nameRe: RegExp): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const forbidden = nameRe.test(control.value);
@@ -76,12 +76,12 @@ export class TaskComponent implements OnInit {
     this.initFormGroupValues();
     this.task().IsEditable = true;
   }
-  
+
   onTaskEditCancel() {
     if (Number(this.task().id) < 0) {
       this.onTaskDelete.emit();
     }
-    
+
     else {
       this.task().IsEditable = false;
     }
@@ -105,7 +105,7 @@ export class TaskComponent implements OnInit {
         this._modelsService.taskMove$.next({ task: {...respTask, IsEditable: false}, oldBoardId: Number(this.task().boardId), newBoardId: Number(respTask.boardId) });
       });
   }
-  
+
   onSaveTaskClick() {
     if (this.editableTaskFormGroup.invalid) {
       this._snackbar.open("Can't save task in this state", undefined, { duration: 1000 })
