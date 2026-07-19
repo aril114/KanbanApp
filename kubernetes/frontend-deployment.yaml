@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  selector:
+    matchLabels:
+      app: kanbanapp
+      tier: frontend
+      track: stable
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: kanbanapp
+        tier: frontend
+        track: stable
+    spec:
+      containers:
+        - name: nginx
+          image: "kanbanapp.frontend:v1"
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/usr/sbin/nginx","-s","quit"]
+          ports:
+            - name: frontend-port
+              containerPort: 80
+            - name: backend-port
+              containerPort: 5196

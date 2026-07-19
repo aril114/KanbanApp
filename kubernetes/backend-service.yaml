@@ -1,0 +1,16 @@
+# In the configuration file, you can see that the Service,
+# named hello routes traffic to Pods that have the labels
+# app: hello and tier: backend.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: kanbanapp
+spec:
+  selector:
+    app: kanbanapp
+    tier: backend
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: http
